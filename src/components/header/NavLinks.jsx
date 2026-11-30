@@ -30,7 +30,7 @@ export const NavLinks = ({ scroll, type, setToggleMenu }) => {
   
       if (iteration >= originalText.length) clearInterval(interval);
       iteration += 1 / 3;
-    }, 45);
+    }, 30);
   }
 
 

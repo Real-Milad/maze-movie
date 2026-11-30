@@ -17,7 +17,7 @@ export const SeriesDetails = () => {
 
 
   return (
-    <div className="w-full h-max mt-50 relative ">
+    <div className="w-full h-max relative ">
 
       <img 
         src={`${IMAGE_URL}${data?.backdrop_path}`} 

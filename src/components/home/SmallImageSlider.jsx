@@ -1,8 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { querySliderOption } from "../../api/querySliders"
-import { useEffect, useState } from "react";
-import { PiStarFill } from "react-icons/pi";
-import { FaImdb, FaLanguage } from "react-icons/fa6";
+import { useCallback, useEffect, useState } from "react";
+import { FaImdb } from "react-icons/fa6";
 import { useNavigate } from "react-router";
 import { MdDateRange } from "react-icons/md";
 import { LiaLanguageSolid } from "react-icons/lia";
@@ -10,23 +9,40 @@ import { LiaLanguageSolid } from "react-icons/lia";
 const IMAGE_URL = "https://image.tmdb.org/t/p/original";
 
 
-export const HeroSmallScreen = () => {
+export const SmallImageSlider = () => {
   const { data: slides } = useQuery(querySliderOption())
   const [index, setIndex] = useState(0);
   const navigate = useNavigate()
 
-  function prev() {
+  
+  
+  const count = Math.min(slides?.length ?? 0, 6);
+  
+  useEffect(() => {
+    if (count === 0) return;
+    
+    const id = setInterval(() => {
+      setIndex(i => (i + 1) % count);
+    }, 10000);
+    
+    return () => clearInterval(id);
+  }, [count]);
+  
+  
+  const prev = () => {
     setIndex(index => index === 0 ? slides?.slice(0,6).length - 1 : index - 1);
   };
-  
-  function next() {
-    setIndex(index => index === slides?.slice(0,6).length - 1 ? 0 : index + 1);
-  };
+
+  const next = useCallback(() => {
+    setIndex(i => (i + 1) % count);
+  }, [count]);
+
 
   useEffect(() => {
-    const interval = setInterval(next, 10000);
-    return () => clearInterval(interval);
-  }, [index]);
+    if (count === 0) return;
+    const id = setInterval(next, 10000);
+    return () => clearInterval(id);
+  }, [next, count]);
 
 
 
@@ -41,8 +57,7 @@ export const HeroSmallScreen = () => {
             ${index === i ? "active opacity-100 visible" : "opacity-0 invisible"}`
           }
         >
-          <div className="absolute inset-0 bg-linear-to-t from-black via-black/10 to-transparent"/>
-          <div className="absolute inset-0 bg-linear-to-b from-black via-black/50 to-transparent"/>
+          <div className="absolute inset-0  bg-black/70"/>
 
           <div className="size-full absolute top-0 left-0 -z-1 pointer-events-none bg-black"> 
             <img 

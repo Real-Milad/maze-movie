@@ -24,7 +24,7 @@
 }
 
 body {
-  @apply bg-light-bg dark:bg-dark-bg bg-[url(noise.webp)] xl:mt-22 max-w-470 mx-auto scroll-smooth transition-all duration-500
+  @apply bg-light-bg dark:bg-dark-bg bg-[url(noise.webp)] max-w-490 mx-auto scroll-smooth transition-all duration-500
 }
 
 body.preloading, body.menu-open { @apply overflow-hidden }

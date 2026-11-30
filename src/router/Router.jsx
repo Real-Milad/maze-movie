@@ -13,13 +13,13 @@ import { createBrowserRouter } from "react-router";
 export const router = createBrowserRouter([
   {path: "/" , Component: RootLayout,
     children: [
-      {index: true, Component: Home},
-      {path: "movies", Component: Movies},
+      {index: true,        Component: Home},
+      {path: "movies",     Component: Movies},
       {path: "movies/:id", Component: MoviesDetails},
-      {path: "series", Component: Series},
+      {path: "series",     Component: Series},
       {path: "series/:id", Component: SeriesDetails},
-      {path: "search", Component: Search },
-      {path: "*", Component: PageNotFound},
+      {path: "search",     Component: Search},
+      {path: "*",          Component: PageNotFound},
     ]
   }
 ])

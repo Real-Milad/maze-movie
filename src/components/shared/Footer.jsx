@@ -3,6 +3,6 @@ export const Footer = () => {
 
     
   return (
-    <div>Footer</div>
+    <div className="h-300">Footer</div>
   )
 }

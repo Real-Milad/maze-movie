@@ -1,4 +1,3 @@
-import { DNA } from "react-loader-spinner";
 import { useEffect, useState } from "react";
 import logoLight from "../../assets/Maze_logo.gif"
 

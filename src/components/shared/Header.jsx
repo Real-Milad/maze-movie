@@ -58,7 +58,7 @@ export const Header = () => {
         ref={headRef}  
         className={`fixed top-0 inset-x-0 flex justify-between items-center transition-all
         max-w-480 mx-auto px-3 md:px-7 xl:px-12 py-2 md:py-5 lg:py-3 duration-700 z-15
-        bg-[url(noise.webp)] ${scroll ? "bg-[#191919]" : "bg-transparent bg-none"}`}
+         ${scroll ? "bg-[#191919] bg-[url(noise.webp)]" : "bg-transparent"}`}
       >
         <div className="h-13 flex items-center flex-1 lg:justify-start gap-3">
           <img src={logoDark} alt="" className={`w-7 xl:w-9 hidden  ${scroll ? "" : "xl:block xl:dark:hidden"}`}/>

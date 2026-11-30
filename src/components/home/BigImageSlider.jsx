@@ -8,7 +8,7 @@ import { useNavigate } from "react-router";
 
 const IMAGE_URL = "https://image.tmdb.org/t/p/original";
 
-export const Hero = () => {
+export const BigImageSlider = () => {
   const { data } = useQuery(querySliderOption())
   const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate()
@@ -23,7 +23,7 @@ export const Hero = () => {
 
 
   return (
-    <div className="w-full h-[calc(100dvh-130px)] max-h-210 gap-3 overflow-hidden px-8 pt-8 max-w-470 mx-auto hidden xl:flex m-auto">
+    <div className="w-full h-[calc(100dvh-130px)] mt-22 max-h-210 gap-3 overflow-hidden px-8 pt-8 max-w-470 mx-auto hidden xl:flex m-auto">
       {data?.slice(0, 6).map((slide, index) => {
         const isActive = index === activeIndex;
 
