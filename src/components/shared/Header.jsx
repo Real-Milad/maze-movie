@@ -61,14 +61,14 @@ export const Header = () => {
          ${scroll ? "bg-[#191919] bg-[url(noise.webp)]" : "bg-transparent"}`}
       >
         <div className="h-13 flex items-center flex-1 lg:justify-start gap-3">
-          <img src={logoDark} alt="" className={`w-7 xl:w-9 hidden  ${scroll ? "" : "xl:block xl:dark:hidden"}`}/>
-          <img src={logoLight} alt="" className={`w-7 xl:w-9  ${scroll ? "" : "xl:hidden xl:dark:block"}`}/>
+          <img src={logoDark} alt="" className={`w-5 xl:w-6 hidden  ${scroll ? "" : "xl:block xl:dark:hidden"}`}/>
+          <img src={logoLight} alt="" className={`w-5 xl:w-6  ${scroll ? "" : "xl:hidden xl:dark:block"}`}/>
 
           <Link 
             to="/" 
             className={`font-geostar-fill text-white xl:text-black xl:dark:text-white 
-            text-[23px] tracking-wider md:text-[35px] flex-center gap-3 ${scroll && "xl:text-white"}`}
-          >Maze Movie</Link>
+            text-[23px] tracking-wider md:text-[32px] flex-center gap-3 ${scroll && "xl:text-white"}`}
+          ><span className="text-yellow-600">Maze</span> Movie</Link>
         </div>
 
         <NavLinks scroll={scroll} type="bigscreen" /> 
@@ -95,7 +95,10 @@ export const Header = () => {
           to="/" 
           className="text-[34px] dark:text-light transition-all duration-500 
           text-black font-geostar-fill mb-25 tracking-widest md:text-[40px"
-        >Maze Movie</Link>
+        >
+          <span className="text-yellow-600">
+            Maze
+            </span> Movie</Link>
 
         <NavLinks scroll={scroll} setToggleMenu={setToggleMenu} type="smallscreen" />
       </div>

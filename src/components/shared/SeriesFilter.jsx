@@ -43,7 +43,7 @@ export const SeriesFilter = () => {
       </select>
 
       
-      <button type="submit" className="col-span-2 w-full xl:w-40 md:h-11 bg-neutral-600 mt-2 md:mt-0 py-2 rounded-[5px] text-white hover:bg-neutral-800 duration-400" onClick={() => navigate("/series")}>Filter</button>
+      <button type="submit" className="col-span-2 w-full xl:w-40 md:h-11 bg-yellow-600/90 mt-2 md:mt-0 py-2 rounded-[5px] text-white hover:bg-yellow-700 duration-400" onClick={() => navigate("/series")}>Filter</button>
       
     </Form>
   )

@@ -10,7 +10,7 @@ export const InputSearch = () => {
 
         <input name="q" placeholder="Search Movies & Series ..." className="bg-light text-black/70 outline-none placeholder:text-black/50 placeholder:text-[15px] font-semibold w-full h-11 rounded-l-[9px] px-2" autoComplete="false" />
 
-        <button type="submit" className="bg-neutral-600  py-2 px-3 h-11 rounded-r-[9px] hover:bg-neutral-800 duration-400">Search</button>
+        <button type="submit" className="bg-yellow-600/90 py-2 px-3 h-11 rounded-r-[9px] hover:bg-yellow-700 duration-400">Search</button>
         
       </Form>
     </div>

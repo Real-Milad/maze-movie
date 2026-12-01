@@ -102,7 +102,7 @@ export const SmallImageSlider = () => {
               </div>
 
               <button 
-                className="slider-reveal hero-lang bg-light py-2 px-9 md:py-3 md:px-12 md:text-[20px] text-black rounded-[5px] mt-5"
+                className="slider-reveal hero-lang bg-yellow-600 hover:bg-yellow-700 py-2 px-9 md:py-3 md:px-12 md:text-[20px] text-white rounded-[5px] mt-5"
                 onClick={() => navigate(`/movies/${slide.id}`)}
               >More Info</button>
            

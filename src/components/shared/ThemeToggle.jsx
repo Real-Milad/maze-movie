@@ -62,7 +62,7 @@ export const ThemeToggle = ({ scale = 1 }) => {
       aria-label="Toggle dark mode"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="relative h-18 w-36 origin-top-left shrink-0 cursor-pointer overflow-hidden rounded-full
-                 border-2 border-white/70 shadow-[0_6px_14px_rgba(0,0,0,.15)] outline-none
+                 border-3 border-yellow-600 shadow-[0_6px_14px_rgba(0,0,0,.15)] outline-none
                  focus-visible:ring-4 focus-visible:ring-indigo-400/60"
     >
       {/* Day background */}

@@ -45,7 +45,7 @@ export const NavLinks = ({ scroll, type, setToggleMenu }) => {
         ${type === "smallscreen" && "flex flex-col text-center gap-8 text-[17px] mb-17 -mt-9"}
       `}>
         {navbar.map(item => (
-          <NavLink key={item.id} to={item.to} ref={item.ref} className={`${scroll ? "text-white" : ""}`}
+          <NavLink key={item.id} to={item.to} ref={item.ref} className={`${scroll ? "text-white" : ""} hover:text-yellow-600 transition-colors duration-500`}
             onMouseOver={() => handleHover(item.ref, item.originalText)}
             onMouseOut={() => handleHover(item.ref, item.originalText)}
             onClick={() => {type === "smallscreen" && setToggleMenu(false)}}
@@ -61,7 +61,7 @@ export const NavLinks = ({ scroll, type, setToggleMenu }) => {
         ${type === "bigscreen" && "flex items-center justify-end flex-1 gap-8"}
         ${type === "smallscreen" && "flex-center flex-col gap-6"}
       `}>
-        <div className="flex-center text-[15px]">
+        <div className="flex-center text-[15px] hover:text-yellow-600 transition-colors duration-500">
           <BiUser size={18} className="mr-1"/>
           <Link 
             ref={login} 

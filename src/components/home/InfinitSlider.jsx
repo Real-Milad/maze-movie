@@ -71,7 +71,7 @@ export const InfinitSlider = ({ items = [], direction = "rtl", className = "" })
 
   return (
     <div
-      className={`w-[98%] max-w-[1900px] mx-auto overflow-hidden select-none mb-10 mt-3
+      className={`w-[98%] max-w-[1900px] mx-auto overflow-hidden select-none mb-15 md:mb-16 mt-3
         cursor-grab active:cursor-grabbing touch-pan-y mask-x-from-97% mask-x-to-98% ${className}`}
       onPointerEnter={() => (s.current.hovered = true)}
       onPointerLeave={() => (s.current.hovered = false)}
