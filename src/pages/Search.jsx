@@ -6,6 +6,8 @@ import { MovieCard } from "../components/shared/MovieCard";
 import { useState } from "react";
 import { InputSearch } from "../components/shared/InputSearch";
 import { HomeFilter } from "../components/shared/HomeFilter";
+import logoLight from "../assets/Maze_logo_black.gif"
+
 
 export const Search = () => {
 
@@ -25,7 +27,15 @@ export const Search = () => {
 
   
   if (!query) return <InputSearch />
-  if (isPending) return <p>Loading....</p>
+
+  if (isPending) {
+    return( 
+      <div className={`mb-10 bg-black/5 backdrop-blur-sm absolute inset-0 z-50 flex-center`}>
+        <img src={logoLight} alt="" className="w-30 xl:w-40"/>
+      </div>
+    )
+  }
+  
   if (isError) return <p>Something was wrond!</p>
 
   return (

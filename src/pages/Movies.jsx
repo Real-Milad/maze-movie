@@ -45,7 +45,7 @@ export const Movies = () => {
         <HomeFilter />
       </div>
       
-      <div className="mt-15 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 xl:gap-10 mx-3 md:mx-20 xl:mx-30 relative">
+      <div className="mt-15 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 xl:gap-10 mx-3 md:mx-20 xl:mx-30 relative xl:mb-25">
         {data.results.map(movie => 
           <MovieCard 
             key={movie.id}

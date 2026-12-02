@@ -27,22 +27,22 @@ export const Pagination = ({ page, setPage, totalPage }) => {
   const visiblePages = getVisiblePages(page, totalPage)
   
   return (
-    <div className="max-w-max my-10 mx-auto w-full px-1 py-1 bg-[#9f9f9f] rounded-full flex-center md:gap-5 ">
+    <div className=" w-[96%] md:w-[68%] xl:w-[32%] mx-auto my-10 px-1 py-1 bg-[#9f9f9f] rounded-full flex justify-between md:gap-5 md:mt-15">
 
       <button 
         disabled={page === 1} 
         onClick={() => setPage(page - 1)}
-        className="rounded-full bg-[#d3d3d3] py-2 px-4 text-neutral-900 
-        text-[15px] font-sans hover:bg-neutral-200 disabled:opacity-50"
+        className="rounded-full bg-yellow-600 py-2 px-5 text-white  duration-300
+        text-[15px] font-sans hover:bg-yellow-700 disabled:opacity-50"
       ><IoIosArrowBack /></button>
 
-      <div className="inline-flex gap-0.5 mx-3">
+      <div className="inline-flex gap-1 mx-3">
         {visiblePages.map((p, i) => 
           <button 
             key={i} 
             onClick={() => p !== "..." && setPage(p) } 
-            className={`text-neutral-800 font-semibold px-2 md:px-4
-              ${page === p && "text-black bg-[#d3d3d3] px-2"} 
+            className={`text-neutral-800/70 font-semibold px-2 md:px-4 cursor-pointer duration-300
+              ${page === p && "text-white bg-yellow-600 w-13 hover:bg-yellow-700"} 
               ${p !== "..." && " rounded-full py-1"} 
             `}
           >{p}</button>
@@ -52,8 +52,8 @@ export const Pagination = ({ page, setPage, totalPage }) => {
       <button 
         disabled={page === totalPage} 
         onClick={() => setPage(page + 1)}
-        className="rounded-full bg-[#d3d3d3] py-2 px-4 text-neutral-900 
-        text-[15px] font-sans hover:bg-neutral-200 disabled:opacity-50"
+        className="rounded-full bg-yellow-600 py-2 px-5 text-white  duration-300
+        text-[15px] font-sans hover:bg-yellow-700 disabled:opacity-50"
       ><IoIosArrowForward /></button>
 
     </div>
