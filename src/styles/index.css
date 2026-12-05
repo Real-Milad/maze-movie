@@ -10,7 +10,7 @@
 
 
 @theme {
-  --color-dark-bg: #101523;
+  --color-dark-bg: #0f1421;
   --color-light-bg: #cbcbcb;
   --color-light: #e7e7e7;
   --font-geist-mono: "Geist Mono";
@@ -44,7 +44,6 @@ body.preloading, body.menu-open { @apply overflow-hidden }
   @apply bg-[#e1e1e1] border-none rounded-[5px] py-2 outline-none px-2 xl:max-w-max min-w-30 md:h-11 appearance-none text-center md:font-bold md:text-neutral-700
 }
 
-
 @keyframes preloadText {
   0% {background-position: 100%;}
   100% {background-position: 0%;}
@@ -77,3 +76,4 @@ body.preloading, body.menu-open { @apply overflow-hidden }
     opacity: 1;
   }
 }
+

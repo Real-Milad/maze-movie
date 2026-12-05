@@ -15,8 +15,7 @@ export const MoviesDetails = () => {
 
   return (
     <div className="w-full relative">
-      {/* layer پس‌زمینه: عکس + overlay + blur، همه با هم mask می‌خورن */}
-      <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black_60%,black_65%,transparent)]">
+      <div className="absolute inset-0 mask-[linear-gradient(to_bottom,transparent,black_60%,black_65%,transparent)]">
         <img
           src={`${IMAGE_URL}${data.backdrop_path}`}
           alt={data.title}

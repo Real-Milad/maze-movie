@@ -57,8 +57,8 @@ export const Header = () => {
       <header 
         ref={headRef}  
         className={`fixed top-0 inset-x-0 flex justify-between items-center transition-all
-        max-w-480 mx-auto px-3 md:px-7 xl:px-12 py-2 md:py-5 lg:py-3 duration-700 z-15
-         ${scroll ? "bg-[#191919] bg-[url(noise.webp)]" : "bg-transparent"}`}
+        max-w-480 mx-auto px-3 md:px-7 xl:px-12 py-2 md:py-5 lg:py-3 duration-700 z-15 bg-transparent
+         ${scroll ? "bg-[#191e298c] backdrop-blur-lg bg-[url(noise.webp)]" : ""}`}
       >
         <div className="h-13 flex items-center flex-1 lg:justify-start gap-3">
           <img src={logoDark} alt="" className={`w-5 xl:w-6 hidden  ${scroll ? "" : "xl:block xl:dark:hidden"}`}/>
@@ -68,7 +68,7 @@ export const Header = () => {
             to="/" 
             className={`font-geostar-fill text-white xl:text-black xl:dark:text-white 
             text-[23px] tracking-wider md:text-[32px] flex-center gap-3 ${scroll && "xl:text-white"}`}
-          ><span className="text-yellow-600">Maze</span> Movie</Link>
+          ><span className="text-[#ddb36a]">Maze</span> Movie</Link>
         </div>
 
         <NavLinks scroll={scroll} type="bigscreen" /> 

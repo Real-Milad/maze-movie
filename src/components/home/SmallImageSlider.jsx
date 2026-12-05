@@ -57,7 +57,7 @@ export const SmallImageSlider = () => {
             ${index === i ? "active opacity-100 visible" : "opacity-0 invisible"}`
           }
         >
-          <div className="absolute inset-0  bg-black/70"/>
+          <div className="absolute inset-0  bg-black/60"/>
 
           <div className="size-full absolute top-0 left-0 -z-1 pointer-events-none bg-black"> 
             <img 
