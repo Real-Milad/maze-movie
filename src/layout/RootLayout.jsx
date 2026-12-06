@@ -8,7 +8,7 @@ export const RootLayout = () => {
 
   return (
     <div>
-      <Preload />
+      {/* <Preload /> */}
       <Header />
       <Outlet />
       <Footer />

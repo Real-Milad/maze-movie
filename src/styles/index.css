@@ -11,8 +11,9 @@
 
 @theme {
   --color-dark-bg: #0f1421;
-  --color-light-bg: #cbcbcb;
-  --color-light: #e7e7e7;
+  --color-light-bg: #c6c6c6;
+  --color-light: #dddddd;
+  --color-Iron: #232323;
   --font-geist-mono: "Geist Mono";
   --font-geostar-fill: "Geostar Fill";
   --font-roboto-slab: "Roboto Slab";

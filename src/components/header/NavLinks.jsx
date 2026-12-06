@@ -40,7 +40,7 @@ export const NavLinks = ({ scroll, type, setToggleMenu }) => {
       ${type === "smallscreen" && "flex flex-col"}
     `}>
       <nav className={`
-        font-geist-mono uppercase dark:text-light text-black transition-all duration-500 tracking-wider text-[16px] 
+        font-geist-mono uppercase dark:text-light text-Iron transition-all duration-500 tracking-wider text-[16px] 
         ${type === "bigscreen" && "flex-center flex-2 gap-15 h-13"}
         ${type === "smallscreen" && "flex flex-col text-center gap-8 text-[17px] mb-17 -mt-9"}
       `}>
@@ -56,8 +56,8 @@ export const NavLinks = ({ scroll, type, setToggleMenu }) => {
       </nav>
 
       <div className={`
-        font-geist-mono uppercase tracking-wider transition-all duration-500 dark:text-light text-black
-        ${scroll ? "text-light" : "text-black"}   
+        font-geist-mono uppercase tracking-wider transition-all duration-500 dark:text-light text-Iron
+        ${scroll ? "text-light" : "text-Iron"}
         ${type === "bigscreen" && "flex items-center justify-end flex-1 gap-8"}
         ${type === "smallscreen" && "flex-center flex-col gap-6"}
       `}>
