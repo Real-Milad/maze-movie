@@ -1,3 +1,4 @@
+import { News } from "../pages/News";
 import { Home } from "../pages/Home";
 import { Search } from "../pages/Search";
 import { Movies } from "../pages/Movies";
@@ -19,6 +20,7 @@ export const router = createBrowserRouter([
       {path: "series",     Component: Series},
       {path: "series/:id", Component: SeriesDetails},
       {path: "search",     Component: Search},
+      {path: "news",       Component: News},
       {path: "*",          Component: PageNotFound},
     ]
   }

@@ -57,7 +57,7 @@ export const Header = () => {
       <header ref={headRef} className={`
         fixed top-0 inset-x-0 flex justify-between items-center max-w-480 px-3 py-3 
         mx-auto duration-700 z-15 bg-transparent md:px-7 md:py-3 lg:py-3 xl:px-12
-        ${scroll && "bg-[#191e29] backdrop-blur-xl bg-[url(noise.webp)]"}
+        ${scroll && "bg-[#191e29] backdrop-blur-xl"}
       `}>
         
         {/* Maze Movie & Logo */}
