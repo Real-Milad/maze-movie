@@ -45,7 +45,7 @@ export const MoviesFilter = () => {
         <option value="4">4</option>
       </select>
 
-      <button type="submit" className="col-span-2 w-full xl:w-40 xl:max-w-max xl:min-w-30 md:h-11 bg-yellow-600/90 mt-2 md:mt-0 py-2 rounded-[5px] text-white hover:bg-yellow-700 duration-400">Filter</button>
+      <button type="submit" className="col-span-2 w-full xl:w-40 xl:max-w-max xl:min-w-30 md:h-11 bg-base mt-2 md:mt-0 py-2 rounded-[5px] text-white hover:bg-teal-600 duration-400">Filter</button>
     </Form>
   )
 }

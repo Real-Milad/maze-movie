@@ -12,7 +12,7 @@ export const MediaRow = ({ title, category, mode, direction }) => {
   return (
     <section>
 
-      <h2 className="flex items-center ml-4 md:ml-7 xl:ml-16 font-lato xl:tracking-widest font-bold text-[20px] md:text-[25px] text-yellow-600">
+      <h2 className="flex items-center ml-4 md:ml-7 xl:ml-16 font-lato xl:tracking-widest font-bold text-[20px] md:text-[25px] text-base text-shadow-2xs text-shadow-Iron/50">
         {title}
       </h2>
 

@@ -90,7 +90,7 @@ export const InfinitSlider = ({ items = [], direction = "rtl", className = "" })
             {items.map((item) => (
               <li
                 key={`${copy}-${item.id}`}
-                className="group relative w-40 h-60 lg:w-50 lg:h-75 shrink-0 rounded-[9px] overflow-hidden"
+                className="group relative w-40 h-60 lg:w-50 lg:h-75 shrink-0 rounded-[9px] overflow-hidden "
               >
                 <img
                   src={item.img}
@@ -100,7 +100,7 @@ export const InfinitSlider = ({ items = [], direction = "rtl", className = "" })
                 />
 
                 <div className="absolute inset-0 bg-white/10 backdrop-blur-md opacity-0
-                  group-hover:opacity-100 transition-opacity duration-500 p-2
+                  group-hover:opacity-100 transition-opacity duration-500 p-2 
                   flex flex-col justify-between">
 
                   <div className="flex justify-between text-white px-1 text-[18px]">

@@ -25,7 +25,7 @@ export const SeriesDetails = () => {
           alt={data.title}
           className="h-full w-full object-cover opacity-60 dark:opacity-100 dark:brightness-50"
         />
-        <div className="absolute inset-0 bg-white/60 dark:bg-black/50 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-white/60 dark:bg-black/50 backdrop-blur-sm"/>
       </div>
 
       {/* content */}

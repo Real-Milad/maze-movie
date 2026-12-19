@@ -30,11 +30,12 @@ export const BigImageSlider = () => {
         return (
           <div key={slide.id} onClick={() => setActiveIndex(index)}
             className={`relative cursor-pointer overflow-hidden
-            rounded-[15px] transition-all duration-1000 border-2 border-yellow-600/30
+            rounded-[15px] transition-all duration-1000 border-2 border-base/30 
             ${isActive ? "w-[calc(100%-115px)]" : "w-42.5 md:w-45"}`}
           >
             {/* cover Movie */}
-            <img src={`${IMAGE_URL}${slide.backdrop_path}`} alt={slide.title} className={`w-full h-full object-cover transition-all duration-700 ${isActive ? "grayscale-0" : "grayscale-0"}`}/>
+            <img src={`${IMAGE_URL}${slide.backdrop_path}`} alt={slide.title} className={`w-full h-full object-cover transition-all duration-700
+               ${isActive ? "grayscale-0" : "grayscale-0"}`}/>
 
             {/* wallpaper movie */}
             <img src={`${IMAGE_URL}${slide.poster_path}`} alt={slide.title} className={`${isActive ? "opacity-100" : "opacity-0"} w-40 object-cover absolute left-3 border-2 rounded-[7px] transition-all border-neutral-300/50 duration-900 top-3`}/>
@@ -64,7 +65,7 @@ export const BigImageSlider = () => {
                   </div>
 
                   <div>
-                    <button onClick={() => navigate(`/movies/${slide.id}`)} className="bg-yellow-600 cursor-pointer text-white/80 font-roboto-slab px-8 py-1 mt-1 rounded-[5px] z-20 hover:bg-yellow-700 transition-colors duration-200">More Info</button>
+                    <button onClick={() => navigate(`/movies/${slide.id}`)} className="bg-base cursor-pointer text-white/80 font-roboto-slab px-8 py-1 mt-1 rounded-[5px] z-20 hover:bg-teal-700 transition-colors duration-200">More Info</button>
                   </div>
                 </div>
 

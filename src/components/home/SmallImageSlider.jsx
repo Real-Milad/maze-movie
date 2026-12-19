@@ -66,7 +66,7 @@ export const SmallImageSlider = () => {
               key={i} 
               width={1880} 
               height={950} 
-              className="size-full object-cover"/>
+              className="size-full object-cover brightness-50"/>
           </div>
 
           <div className="absolute slider-reveal count inset-0 flex-center gap-5 
@@ -75,7 +75,8 @@ export const SmallImageSlider = () => {
             <img 
               src={`${IMAGE_URL}${slide.poster_path}`} 
               alt={slide.title} 
-              className={`slider-reveal hero-banner object-cover border-2 rounded-[7px] w-40 h-60 md:w-60 md:h-80 transition-all border-neutral-300/50 duration-900`}
+              className={`slider-reveal hero-banner object-cover border-2 rounded-[7px] 
+              w-40 h-60 md:w-60 md:h-80 transition-all border-base/50 duration-900`}
             />
 
             <div className="flex-center flex-col gap-7 w-full">
@@ -85,24 +86,24 @@ export const SmallImageSlider = () => {
 
               <div className="flex justify-center items-start gap-4 md:gap-15 slider-reveal hero-date md:text-2xl">
                 <p className="flex items-center gap-2 ">
-                  <MdDateRange size={25} className="" />
+                  <MdDateRange className="text-base text-3xl" />
                   {slide.release_date.split("-")[0]}
                 </p>
 
                 <p className="flex items-center gap-2 tracking-widest">
-                  <FaImdb size={25} className="" /> 
+                  <FaImdb className="text-base text-3xl" /> 
                   {slide.vote_average.toFixed(1)}
                 </p>
 
                 <p className="flex items-center gap-2 tracking-widest">
-                  <LiaLanguageSolid size={25} className="" /> 
+                  <LiaLanguageSolid className="text-base text-3xl" /> 
                   {slide.original_language.toUpperCase()}
                 </p>
                 
               </div>
 
               <button 
-                className="slider-reveal hero-lang bg-yellow-600 hover:bg-yellow-700 py-2 px-9 md:py-3 md:px-12 md:text-[20px] text-white rounded-[5px] mt-5"
+                className="slider-reveal hero-lang bg-base hover:bg-teal-700 duration-300 py-2 px-9 md:py-3 md:px-12 md:text-[20px] text-white rounded-[5px] mt-5"
                 onClick={() => navigate(`/movies/${slide.id}`)}
               >More Info</button>
            

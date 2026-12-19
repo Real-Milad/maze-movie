@@ -10,6 +10,7 @@
 
 
 @theme {
+  --color-base: #00bba7;
   --color-dark-bg: #0f1421;
   --color-light-bg: #c6c6c6;
   --color-light: #dddddd;

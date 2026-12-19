@@ -56,19 +56,22 @@ export const Header = () => {
       {/* Header */}
       <header ref={headRef} className={`
         fixed top-0 inset-x-0 flex justify-between items-center max-w-480 px-3 py-3 
-        mx-auto duration-700 z-15 bg-transparent md:px-7 md:py-3 lg:py-3 xl:px-12
-        ${scroll && "bg-[#191e29] backdrop-blur-xl"}
+        mx-auto duration-700 z-15  md:px-7 md:py-3 lg:py-3 xl:px-12
+        ${scroll ? "backdrop-blur-xl bg-Iron/50" : "bg-transparent"}
       `}>
         
         {/* Maze Movie & Logo */}
         <div className="flex items-center flex-1 lg:justify-start gap-3 min-w-max">
-          <img src={logoDark} className={`w-5 xl:w-6 hidden ${scroll && "xl:block xl:dark:hidden"}`}/>
-          <img src={logoLight} className={`w-5 xl:w-6 ${scroll && "xl:hidden xl:dark:block"}`}/>
+
+          <img src={logoDark} className={`w-5 xl:w-6  ${scroll ? " hidden xl:hidden xl:dark:hidden" : "hidden xl:block xl:dark:hidden"}`}/>
+
+          <img src={logoLight} className={`w-5 xl:w-6  ${scroll ? "xl:block xl:dark:block" : "block xl:hidden xl:dark:block"}`}/>
+
 
           <Link to="/" className={`text-[clamp(20px,6vw,32px)] tracking-wider font-geostar-fill
             text-light xl:text-black xl:dark:text-white ${scroll && "xl:text-white"}`}
           >
-            <span className="text-yellow-600">Maze</span> Movie
+            <span className="text-base">Maze</span> Movie
           </Link>
         </div>
 
@@ -78,7 +81,7 @@ export const Header = () => {
         {/* Mobile Menu Open Botton */}
         <CgMenuRight 
           onClick={() => setToggleMenu(true)} 
-          className="text-light text-[33px] md:text-[40px] xl:hidden"
+          className="text-base text-[33px] md:text-[40px] xl:hidden"
         />
       </header>
 
@@ -101,7 +104,7 @@ export const Header = () => {
           className="text-[clamp(34px,6vw,40px)] tracking-widest mb-25
           font-geostar-fill duration-400 text-Iron dark:text-light" 
         >
-          <span className="text-yellow-600">Maze </span>Movie
+          <span className="text-base">Maze </span>Movie
         </Link>
 
         {/* Navbar Links */}
