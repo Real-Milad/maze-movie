@@ -5,7 +5,7 @@ import { InfinitSlider } from "../home/InfinitSlider"
 
 export const MediaRow = ({ title, category, mode, direction }) => {
 
-  const { data = [], isLoading, isError } = useTmdbList(category, mode)
+  const { data = [], isError } = useTmdbList(category, mode)
 
   if (isError) return null
 
@@ -19,7 +19,6 @@ export const MediaRow = ({ title, category, mode, direction }) => {
       <InfinitSlider 
         items={data} 
         direction={direction} 
-        className={isLoading ? "opacity-0" : "opacity-100 duration-500"} 
       />
 
     </section>

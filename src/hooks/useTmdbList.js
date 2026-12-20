@@ -11,6 +11,8 @@ const CATEGORIES = {
 const fetchList = async (category) => {
   const { type, path, params } = CATEGORIES[category]
   const data = await tmdb(path, { language: "en-US", ...params })
+  
+  console.log(data.results, "text")
 
   return data.results
     .filter((r) => r.poster_path)
@@ -19,6 +21,7 @@ const fetchList = async (category) => {
       img: IMG + r.poster_path,
       title: r.title ?? r.name,
       type,
+      overview: r.overview,
       original_language: r.original_language,
       vote_average: r.vote_average,
       year: (r.release_date ?? r.first_air_date ?? "").split("-")[0],

@@ -6,14 +6,13 @@ import { MediaRow } from "../components/shared/MediaRow"
 
 export const Home = () => {
   
-
   return (
     <div>
       <BigImageSlider />
 
       <SmallImageSlider />
 
-      <div className="w-[95%] md:w-[93%] mt-10 md:mt-15 mb-15  mx-auto">
+      <div className="w-[95%] md:w-[93%] mt-10 md:mt-15 mb-15 mx-auto">
         <HomeFilter />
       </div>
 

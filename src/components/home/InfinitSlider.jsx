@@ -1,20 +1,22 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useNavigate } from "react-router"
 import { FaLanguage } from "react-icons/fa"
-import { PiStarFill } from "react-icons/pi"
 import { MdDateRange } from "react-icons/md"
 
-const SPEED = 60
-const DRAG_THRESHOLD = 5 // px
 
-export const InfinitSlider = ({ items = [], direction = "rtl", className = "" }) => {
+export const InfinitSlider = ({ items = [], direction = "rtl"}) => {
   const navigate = useNavigate()
   const trackRef = useRef(null)
   const firstListRef = useRef(null)
+  const [activeCard, setActiveCard] = useState(null)
   const s = useRef({ x: 0, hovered: false, dragging: false, moved: false, startX: 0, startOffset: 0, dir: -1 })
 
-  
-  const goToDetails = (item) => navigate(item.type === "tv" ? `/series/${item.id}` : `/movies/${item.id}`)
+  const activeCardRef = useRef(null)
+
+
+  useEffect(() => {
+    activeCardRef.current = activeCard
+  }, [activeCard])
 
   useEffect(() => {
     s.current.dir = direction === "ltr" ? 1 : -1
@@ -35,8 +37,12 @@ export const InfinitSlider = ({ items = [], direction = "rtl", className = "" })
         const loop = first.offsetWidth + gap
 
         if (loop > gap) {
-          if (!s.current.hovered && !s.current.dragging) {
-            s.current.x += s.current.dir * SPEED * dt
+          if (
+            !s.current.hovered &&
+            !s.current.dragging &&
+            activeCardRef.current === null
+          ) {
+            s.current.x += s.current.dir * 60 * dt
           }
           s.current.x = -((((-s.current.x) % loop) + loop) % loop)
           track.style.transform = `translate3d(${s.current.x}px, 0, 0)`
@@ -55,30 +61,32 @@ export const InfinitSlider = ({ items = [], direction = "rtl", className = "" })
     s.current.startX = e.clientX
     s.current.startOffset = s.current.x
   }
+
   const onPointerMove = (e) => {
     if (!s.current.dragging) return
     const dx = e.clientX - s.current.startX
 
-    if (!s.current.moved && Math.abs(dx) > DRAG_THRESHOLD) {
+    if (!s.current.moved && Math.abs(dx) > 5) {
       s.current.moved = true
       e.currentTarget.setPointerCapture(e.pointerId)
     }
     if (s.current.moved) s.current.x = s.current.startOffset + dx
   }
+
   const onPointerUp = () => {
     s.current.dragging = false
   }
 
   return (
     <div
-      className={`w-[98%] max-w-[1900px] mx-auto overflow-hidden select-none mb-15 md:mb-16 mt-3
-        cursor-grab active:cursor-grabbing touch-pan-y mask-x-from-97% mask-x-to-98% ${className}`}
-      onPointerEnter={() => (s.current.hovered = true)}
-      onPointerLeave={() => (s.current.hovered = false)}
+      onPointerUp={onPointerUp}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
+      onPointerEnter={() => (s.current.hovered = true)}
+      onPointerLeave={() => (s.current.hovered = false)}
+      className="w-[98%] max-w-[1900px] mx-auto overflow-hidden select-none
+      mb-15 md:mb-16 mt-3 cursor-grab active:cursor-grabbing touch-pan-y mask-x-from-97% mask-x-to-98%"
     >
       <div ref={trackRef} className="flex gap-5 will-change-transform h-full items-center">
         {[0, 1].map((copy) => (
@@ -87,47 +95,52 @@ export const InfinitSlider = ({ items = [], direction = "rtl", className = "" })
             ref={copy === 0 ? firstListRef : null}
             className="min-w-full flex shrink-0 justify-between items-center gap-5"
           >
-            {items.map((item) => (
+            {items?.map((item) => (
               <li
                 key={`${copy}-${item.id}`}
-                className="group relative w-40 h-60 lg:w-50 lg:h-75 shrink-0 rounded-[9px] overflow-hidden "
-              >
+                onClick={() => setActiveCard(prev => prev === item.id ? null : item.id)}
+                className="group relative w-40 h-60 lg:w-50 lg:h-75 shrink-0 overflow-hidden"
+                >
                 <img
                   src={item.img}
                   alt={item.title}
                   draggable={false}
-                  className="w-full h-full object-cover duration-500"
-                />
+                  className="w-full h-full object-cover duration-500 group-hover:brightness-20"
+                  />
 
-                <div className="absolute inset-0 bg-white/10 backdrop-blur-md opacity-0
-                  group-hover:opacity-100 transition-opacity duration-500 p-2 
-                  flex flex-col justify-between">
+                  <p className="absolute top-1.5 left-1.5 border group-hover:brightness-20 border-base py-0.5 px-1 rounded-full bg-base text-white">
+                    {item.vote_average?.toFixed(1)}
+                  </p>
 
-                  <div className="flex justify-between text-white px-1 text-[18px]">
-                    <p className="flex items-center gap-2">
-                      <FaLanguage />{item.original_language?.toUpperCase()}
+                {/* Hover Details Card */}
+                <div className={`absolute inset-0 flex flex-col justify-between p-2 opacity-0 z-5
+                  backdrop-blur-sm bg-white/10 duration-500 group-hover:opacity-100 ${activeCard === item.id ? "opacity-100" : ""}`}>
+
+                  <div className="flex justify-between text-white px-1 text-[15px]">
+                    <p className="flex items-center gap-1 text-[14px]">
+                      <MdDateRange className="text-base text-[17px]"/>
+                      {item.year}
                     </p>
                     <p className="flex items-center gap-2">
-                      <PiStarFill />{item.vote_average?.toFixed(1)}
+                      <FaLanguage className="text-base text-[17px]" />
+                      {item.original_language?.toUpperCase()}
                     </p>
                   </div>
 
-                  <h1 className="text-neutral-300 text-[18px] text-center line-clamp-3">
-                    {item.title}
-                  </h1>
+                  <h1 className="text-base font-bold text-[clamp(16px,2vw,19px)] text-center line-clamp-3 ">{item.title}</h1>
+
+                  <p className="line-clamp-3 text-neutral-300 text-[15px] text-center">{item.overview}</p>
 
                   <div className="flex justify-between items-center text-white">
-                    <p className="flex items-center gap-2 text-[14px]">
-                      <MdDateRange />{item.year}
-                    </p>
-                    <button
-                      className="bg-neutral-900 py-2 px-3 text-[14px] rounded-[5px] cursor-pointer
-                        hover:bg-neutral-800 transition-all"
-                      onClick={() => !s.current.moved && goToDetails(item)}
-                    >
-                      More Info
-                    </button>
+
+                    <button onClick={(e) => {
+                      e.stopPropagation()
+                      navigate(item.type === "tv" ? `/series/${item.id}` : `/movies/${item.id}`)} 
+                    }
+                    className="bg-base w-full py-1 px-3 text-[13px] rounded-sm cursor-pointer hover:bg-teal-700 duration-300"
+                    >More Info</button>
                   </div>
+
                 </div>
               </li>
             ))}
